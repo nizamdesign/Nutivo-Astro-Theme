@@ -17,7 +17,9 @@ const { title, fullTitle = false, description = config.metadata.description, ima
 
 const pageTitle = !title ? config.site.title : fullTitle ? title : `${title} | ${config.site.title_suffix}`;
 const site = Astro.site ?? new URL(config.site.base_url);
-const canonical = new URL(Astro.url.pathname, site).href;
+// Links have no trailing slash (/about-me); the canonical URL matches them.
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(path, site).href;
 const imageUrl = image ? new URL(image, site).href : undefined;
 ---
 

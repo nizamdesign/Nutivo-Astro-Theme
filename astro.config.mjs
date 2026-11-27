@@ -39,6 +39,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !/\/(404|unauthorized)\/?$/.test(new URL(page).pathname),
+      // Same URLs as the site's links and canonical tags: no trailing slash.
+      serialize: (item) => ({ ...item, url: item.url.replace(/(?<!:\/)\/+$/, '') || item.url }),
     }),
   ],
 });
