@@ -1,0 +1,67 @@
+---
+import { getBlogs } from '@/lib/cms';
+
+// The three newest blog posts.
+const blogs = (await getBlogs()).slice(0, 3);
+---
+
+<section class="section-journal">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="journal-wrapper">
+        <div class="journal-header">
+          <div class="journal-header-left">
+            <div data-wf--section-tag--variant="base" data-w-id="958d991c-d3d3-92d1-90f7-6d30de9fbfbf" class="section-tag white">
+              <div class="text-size-medium font-heading">Wellness Journal</div>
+            </div>
+            <h2 data-w-id="17a8d5dc-c585-0332-1c29-168cfe2808d9" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h2">Insights for a Healthier,<br>More Balanced Life</h2>
+          </div>
+          <div data-w-id="b233652f-4a5d-1d4f-0128-9b1804f08fd3" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="journal-header-right">
+            <a data-wf--primary-button-v2--variant="base" data-w-id="89d039d4-4316-b73a-dcfd-52fe88fbcb70" href="/blog" class="primary-button-v2 w-inline-block">
+              <div class="button-content-block">
+                <div class="button-text is-1">See All Blogs</div>
+                <div class="button-text is-2">See All Blogs</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="journal-item-wrapper">
+          <div class="journal-collection-list-wrapper w-dyn-list">
+            {blogs.length > 0 ? (
+            <div role="list" class="journal-list-wrapper w-dyn-items">
+              {blogs.map((blog) => (
+                <div role="listitem" class="journal-item w-dyn-item">
+                <div data-w-id="0b9d2f54-8926-4bd6-400d-4e88a73f1d45" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="journal-post">
+                  <div class="journal-post-top">
+                    <a href={`/blogs/${blog.slug}`} class="journal-post-image-block w-inline-block"><img src={blog.image?.url} loading="lazy" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt={blog.image?.alt || "Journal Post Image"} sizes="100vw" srcset={blog.image?.srcset} class="journal-post-image"></a>
+                    <div class="journal-post-header">
+                      <div class="journal-post-read">
+                        <div class="text-size-medium">{blog.category}</div>
+                        <div class="journal-dot"></div>
+                        <div class="text-size-medium">{blog.readTime}</div>
+                      </div>
+                      <a aria-label="Link Block" href={`/blogs/${blog.slug}`} class="journal-heading-block w-inline-block">
+                        <h3 class="heading-h4">{blog.title}</h3>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="relative-block">
+                    <a href={`/blogs/${blog.slug}`} class="journal-post-link w-inline-block">
+                      <div class="text-size-medium">View Details</div><img src="/images/Vector-424-1.svg" loading="lazy" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d" alt="Journal  Link Icon" class="journal-link-icon">
+                    </a>
+                  </div>
+                </div>
+              </div>
+              ))}
+            </div>
+            ) : (
+            <div class="w-dyn-empty">
+              <div>No items found.</div>
+            </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

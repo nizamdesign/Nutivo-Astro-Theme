@@ -1,0 +1,29 @@
+---
+import type { ProgramEntry } from '@/lib/cms';
+
+interface Props {
+  program: ProgramEntry;
+}
+
+const { program } = Astro.props;
+---
+
+<section class="section-hero">
+  <div class="section-gap large-gap">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="program-details-wrapper">
+          <div class="program-details-header">
+            <h1 data-w-id="9c2fb868-f3ca-b001-7923-b65dcb48bacd" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h1">{program.title}</h1>
+          </div>
+          <div class="program-details-image-wrapper"><img src={program.image?.url} loading="lazy" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" data-w-id="9c2fb868-f3ca-b001-7923-b65dcb48bad0" alt={program.image?.alt || "Program Details Image"} sizes="100vw" srcset={program.image?.srcset} class="program-details-image">
+            <div data-w-id="9c2fb868-f3ca-b001-7923-b65dcb48bad1" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="max-width-small flex">
+              <p class="text-size-medium">{program.summary}</p>
+              <div data-wf--primary-button--variant="bg-brand" class="primary-button w-variant-fce5d79e-690c-4ea3-fd1c-27e87e1b5d8e">Book a Free Consultation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

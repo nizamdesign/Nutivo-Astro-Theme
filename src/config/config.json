@@ -1,0 +1,26 @@
+{
+  "site": {
+    "title": "Nutivo - Astro Wellness & Nutrition Coach Template",
+    "title_suffix": "Nutivo",
+    "base_url": "https://example.com",
+    "lang": "en",
+    "favicon": "/images/favicon.png",
+    "apple_touch_icon": "/images/webclip.png",
+    "logo": "/images/Group-1261155348-4.svg",
+    "footer_logo": "/images/Group-1261155348-1.svg"
+  },
+  "metadata": {
+    "description": "Nutivo is a premium Astro template for wellness and health coaches. Build trust with clean layouts, guided programs, and expert insights to grow your brand.",
+    "og_image": "/images/og-image.png",
+    "twitter_card": "summary_large_image"
+  },
+  "footer": {
+    "heading": "Your Health Deserves a Better Approach",
+    "button": { "name": "Book Your Free Consultation", "url": "/book-consultation" },
+    "social_title": "Social Media",
+    "credits": [
+      { "label": "Design by", "name": "Glimix Studio", "url": "https://glimix.studio/" },
+      { "label": "Powered by", "name": "Astro", "url": "https://astro.build" }
+    ]
+  }
+}

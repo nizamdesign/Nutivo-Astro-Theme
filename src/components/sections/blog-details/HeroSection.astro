@@ -1,0 +1,48 @@
+---
+import type { BlogEntry } from '@/lib/cms';
+
+interface Props {
+  blog: BlogEntry;
+}
+
+const { blog } = Astro.props;
+---
+
+<section class="section-hero">
+  <div class="section-gap large-gap">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="blog-post-block">
+          <div class="blog-heading-block">
+            <h1 data-w-id="ac77d1f4-057c-22c6-e6c1-d6a94504818c" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h1">{blog.title}</h1>
+          </div><img src={blog.image?.url} loading="lazy" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" data-w-id="47c7337b-3cdd-71ba-cc82-4a1378c206f4" alt={blog.image?.alt || "Blog Post Image"} sizes="100vw" srcset={blog.image?.srcset} class="blog-post-image">
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="section-content">
+    <div class="section-gap">
+      <div class="padding-global">
+        <div class="blog-content-wrapper">
+          <div data-w-id="d8adf205-5979-53d1-19aa-71c98bc6d27f" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="blog-content-header">
+            <div class="blog-header-wrap">
+              <div class="text-size-medium opacity-70">Author:</div>
+              <h2 class="heading-h4">{blog.author}</h2>
+            </div>
+            <div class="blog-header-wrap">
+              <div class="text-size-medium opacity-70">Published:</div>
+              <h2 class="heading-h4">{blog.dateLabel}</h2>
+            </div>
+            <div class="blog-header-wrap">
+              <div class="text-size-medium opacity-70">Reading Time:</div>
+              <h2 class="heading-h4">{blog.readTime}</h2>
+            </div>
+          </div>
+          <div class="blog-content">
+            <div data-w-id="e5d81179-8227-346d-a910-fae4ea050783" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="blog-post w-richtext" set:html={blog.contentHtml}></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

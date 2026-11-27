@@ -1,0 +1,61 @@
+---
+import config from '@/config/config.json';
+import menu from '@/config/menu.json';
+import social from '@/config/social.json';
+import PrimaryButton from '@/components/global/PrimaryButton.astro';
+import SocialIcon from '@/components/global/SocialIcon.astro';
+import { isCurrentPath } from '@/lib/utils';
+
+const isCurrent = (href: string) => isCurrentPath(Astro.url.pathname, href);
+const aria = (href: string) => (isCurrent(href) ? 'page' : undefined);
+const home = menu.main[0][0].url;
+
+// Interaction ids of the original social links and link columns (reveal animations).
+const socialIds = ['70cd1447-f636-ca86-06d9-e6cc2a12f507', '70cd1447-f636-ca86-06d9-e6cc2a12f509', '70cd1447-f636-ca86-06d9-e6cc2a12f50b', '70cd1447-f636-ca86-06d9-e6cc2a12f50d'];
+const columns = [
+  { id: 'w-node-_70cd1447-f636-ca86-06d9-e6cc2a12f50f-2a12f4fb', wId: '70cd1447-f636-ca86-06d9-e6cc2a12f50f' },
+  { id: 'w-node-_70cd1447-f636-ca86-06d9-e6cc2a12f51a-2a12f4fb', wId: '70cd1447-f636-ca86-06d9-e6cc2a12f51a' },
+];
+---
+
+<footer class="footer">
+  <div class="padding-global">
+    <div class="footer-wrapper">
+      <div class="footer-flex">
+        <div data-w-id="70cd1447-f636-ca86-06d9-e6cc2a12f4fd" class="footer-header">
+          <h2 class="heading-h2 white">{config.footer.heading}</h2>
+          <div data-w-id="4b4a7dcd-aee8-f78d-2d25-7b627fa16798" class="footer-button">
+            <PrimaryButton href={config.footer.button.url} label={config.footer.button.name} />
+          </div>
+        </div>
+        <div class="footer-cta-grid">
+          <div data-w-id="70cd1447-f636-ca86-06d9-e6cc2a12f503" class="footer-social-wrapper">
+            <div class="text-size-medium white">{config.footer.social_title}</div>
+            <div class="social-link-wrapper">
+              {social.footer.map((item, i) => (
+                <a data-w-id={socialIds[i] ?? socialIds[0]} href={item.url} target="_blank" rel="noopener" aria-label={item.name} class="social-link w-inline-block"><SocialIcon name={item.name} /></a>
+              ))}
+            </div>
+          </div>
+          {menu.footer.map((links, i) => (
+            <div id={columns[i % 2].id} data-w-id={columns[i % 2].wId} class="footer-link-wrapper">
+              {links.map((link) => (
+                <a href={link.url} aria-current={aria(link.url)} class:list={['heading-h4 text-link footer-link', { 'w--current': isCurrent(link.url) }]}>{link.name}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div data-w-id="70cd1447-f636-ca86-06d9-e6cc2a12f525" class="footer-bottom">
+          <a href={home} aria-current={aria(home)} class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent(home) }]}><img data-w-id="70cd1447-f636-ca86-06d9-e6cc2a12f526" loading="lazy" alt="Footer Brand Image" src={config.site.footer_logo} class="footer-brand"></a>
+          <div class="footer-copyright">
+            {config.footer.credits.map((credit) => (
+              <div class="text-size-medium text-opacity">{credit.label} <a href={credit.url} target="_blank" class="text-highlight">{credit.name}</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="footer-relative-item"><img src="/images/Rectangle-40714-3-1.jpg" loading="lazy" data-w-id="d76c44af-2a53-d4b2-775b-f9c696dc96a2" alt="Footer Image" class="footer-image left-image"><img src="/images/Rectangle-40713-3-1.jpg" loading="lazy" data-w-id="54d9a6e4-9976-5bce-5d99-f46ffdea5b8a" alt="Footer Image" class="footer-image right-image"></div>
+    </div>
+  </div>
+</footer>

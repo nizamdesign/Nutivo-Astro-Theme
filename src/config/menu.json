@@ -1,0 +1,42 @@
+{
+  "button": { "name": "Book Consultation", "url": "/book-consultation" },
+  "main": [
+    [
+      { "name": "Home V1", "url": "/" },
+      { "name": "Home V2", "url": "/home-v2" },
+      { "name": "About Me", "url": "/about-me" },
+      { "name": "Programs", "url": "/programs" },
+      { "name": "Programs Details", "url": "/programs/12-week-total-wellness-transformation" }
+    ],
+    [
+      { "name": "Blog", "url": "/blog" },
+      { "name": "Blog Details", "url": "/blogs/why-consistency-matters-more-than-perfection-in-wellness" },
+      { "name": "Book Consultation", "url": "/book-consultation" },
+      { "name": "Free Resource", "url": "/programs" }
+    ],
+    [
+      { "name": "Style Guide", "url": "/style-guide" },
+      { "name": "Licenses", "url": "/licenses" },
+      { "name": "Changelog", "url": "/changelog" },
+      { "name": "404", "url": "/404" },
+      { "name": "401", "url": "/unauthorized" }
+    ]
+  ],
+  "footer": [
+    [
+      { "name": "Home", "url": "/" },
+      { "name": "Home V2", "url": "/home-v2" },
+      { "name": "About Me", "url": "/about-me" },
+      { "name": "Programs", "url": "/programs" },
+      { "name": "Blog", "url": "/blog" },
+      { "name": "Book Consultation", "url": "/book-consultation" }
+    ],
+    [
+      { "name": "Style Guide", "url": "/style-guide" },
+      { "name": "Changelog", "url": "/changelog" },
+      { "name": "Licenses", "url": "/licenses" },
+      { "name": "404", "url": "/404" },
+      { "name": "401", "url": "/unauthorized" }
+    ]
+  ]
+}

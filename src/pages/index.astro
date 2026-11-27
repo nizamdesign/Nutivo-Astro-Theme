@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import HeroSection from '@/components/sections/home-v1/HeroSection.astro';
+import ProgramSection from '@/components/sections/home-v1/ProgramSection.astro';
+import TestimonialSection from '@/components/sections/home-v1/TestimonialSection.astro';
+import ClientStoriesSection from '@/components/sections/home-v1/ClientStoriesSection.astro';
+import ResourceSection from '@/components/sections/home-v1/ResourceSection.astro';
+import JournalSection from '@/components/sections/home-v1/JournalSection.astro';
+---
+
+<BaseLayout pageId="697ef40f02a9226422417e57">
+  <Navbar />
+  <main class="main-wrapper">
+    <HeroSection />
+    <ProgramSection />
+    <TestimonialSection />
+    <ClientStoriesSection />
+    <ResourceSection />
+    <JournalSection />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import HeroV2Section from '@/components/sections/home-v2/HeroV2Section.astro';
+import AboutSection from '@/components/sections/home-v2/AboutSection.astro';
+import TimelineSection from '@/components/sections/home-v2/TimelineSection.astro';
+import GuideSection from '@/components/sections/home-v2/GuideSection.astro';
+import ConfusionSection from '@/components/sections/home-v2/ConfusionSection.astro';
+import TestimonialV2Section from '@/components/sections/home-v2/TestimonialV2Section.astro';
+import FreeResourceSection from '@/components/sections/home-v2/FreeResourceSection.astro';
+import FaqSection from '@/components/sections/home-v2/FaqSection.astro';
+---
+
+<BaseLayout pageId="6986eb3c7cab858de61f948f" title="Home V2">
+  <Navbar />
+  <div class="main-wrapper">
+    <HeroV2Section />
+    <AboutSection />
+    <TimelineSection />
+    <GuideSection />
+    <ConfusionSection />
+    <TestimonialV2Section />
+    <FreeResourceSection />
+    <FaqSection />
+  </div>
+  <Footer />
+</BaseLayout>

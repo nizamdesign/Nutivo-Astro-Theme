@@ -1,0 +1,115 @@
+---
+import { getPrograms } from '@/lib/cms';
+
+// The three newest programs, one per column (each column has its own animation).
+const programs = await getPrograms();
+const columns = [programs.slice(0, 1), programs.slice(1, 2), programs.slice(2, 3)];
+---
+
+<section class="section-guide">
+  <div class="section-gap large-gap">
+    <div class="padding-global">
+      <div class="container-small">
+        <div class="guide-wrapper">
+          <div class="guide-header">
+            <h2 data-w-id="19a935b7-2f63-6adb-2fb6-7a2cddf604b3" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h2">Guided Wellness Programs Designed for Real Life</h2>
+            <div data-w-id="dafb2680-9503-2b70-b7c2-0b34a34263dd" style="opacity:0;-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="guide-button">
+              <a data-wf--primary-button-v2--variant="base" data-w-id="89d039d4-4316-b73a-dcfd-52fe88fbcb70" href="#" class="primary-button-v2 w-inline-block">
+                <div class="button-content-block">
+                  <div class="button-text is-1">Explore Programs</div>
+                  <div class="button-text is-2">Explore Programs</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div data-w-id="19a935b7-2f63-6adb-2fb6-7a2cddf604b5" class="guide-card-wrapper">
+            <div class="guide-card-list-wrapper one w-dyn-list">
+              {columns[0].length > 0 ? (
+              <div role="list" class="guide-card-list w-dyn-items">
+                {columns[0].map((program) => (
+                  <div role="listitem" class="guide-card-item w-dyn-item">
+                  <div class="guide-card">
+                    <div class="guide-card-content">
+                      <a aria-label="Guide Title Link" href={`/programs/${program.slug}`} class="guide-title-link w-inline-block">
+                        <h3 data-w-id="19a935b7-2f63-6adb-2fb6-7a2cddf604bb" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <div class="max-width-305">
+                        <div data-w-id="19a935b7-2f63-6adb-2fb6-7a2cddf604bc" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a href={`/programs/${program.slug}`} class="guide-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                    <a href={`/programs/${program.slug}`} class="guide-card-image-wrapper w-inline-block"><img src={program.image?.url} loading="lazy" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="guide-card-image"></a>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+            <div class="guide-card-list-wrapper two w-dyn-list">
+              {columns[1].length > 0 ? (
+              <div role="list" class="guide-card-list w-dyn-items">
+                {columns[1].map((program) => (
+                  <div role="listitem" class="guide-card-item w-dyn-item">
+                  <div class="guide-card">
+                    <div class="guide-card-content">
+                      <a aria-label="Guide Title Link" href={`/programs/${program.slug}`} class="guide-title-link w-inline-block">
+                        <h3 data-w-id="24b08d49-db20-7e36-c253-651e20d27e73" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <div class="max-width-305">
+                        <div data-w-id="24b08d49-db20-7e36-c253-651e20d27e75" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a data-w-id="24b08d49-db20-7e36-c253-651e20d27e76" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`/programs/${program.slug}`} class="guide-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                    <a href={`/programs/${program.slug}`} class="guide-card-image-wrapper w-inline-block"><img src={program.image?.url} loading="lazy" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="guide-card-image"></a>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+            <div class="guide-card-list-wrapper three w-dyn-list">
+              {columns[2].length > 0 ? (
+              <div role="list" class="guide-card-list w-dyn-items">
+                {columns[2].map((program) => (
+                  <div role="listitem" class="guide-card-item w-dyn-item">
+                  <div class="guide-card">
+                    <div class="guide-card-content">
+                      <a aria-label="Guide Title Link" href={`/programs/${program.slug}`} class="guide-title-link w-inline-block">
+                        <h3 data-w-id="8c2f76b6-c972-05cb-2549-98301b3882c6" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <div class="max-width-305">
+                        <div data-w-id="8c2f76b6-c972-05cb-2549-98301b3882c8" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a href={`/programs/${program.slug}`} class="guide-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                    <a href={`/programs/${program.slug}`} class="guide-card-image-wrapper w-inline-block"><img src={program.image?.url} loading="lazy" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="guide-card-image"></a>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

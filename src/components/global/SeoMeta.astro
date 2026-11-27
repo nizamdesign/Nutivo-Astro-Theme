@@ -1,0 +1,36 @@
+---
+import config from '@/config/config.json';
+
+export interface Props {
+  /** Page name. Rendered as "<title> | <site.title_suffix>" unless `fullTitle` is set. */
+  title?: string;
+  /** Use `title` as the whole <title> (detail pages use the entry title, as in the original). */
+  fullTitle?: boolean;
+  description?: string;
+  /** Path under /public or an absolute URL. */
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { title, fullTitle = false, description = config.metadata.description, image = config.metadata.og_image, type = 'website', noindex = false } = Astro.props;
+
+const pageTitle = !title ? config.site.title : fullTitle ? title : `${title} | ${config.site.title_suffix}`;
+const site = Astro.site ?? new URL(config.site.base_url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = image ? new URL(image, site).href : undefined;
+---
+
+<title>{pageTitle}</title>
+{description && <meta content={description} name="description" />}
+<meta content={pageTitle} property="og:title" />
+{description && <meta content={description} property="og:description" />}
+{imageUrl && <meta content={imageUrl} property="og:image" />}
+<meta content={pageTitle} name="twitter:title" />
+{description && <meta content={description} name="twitter:description" />}
+{imageUrl && <meta content={imageUrl} name="twitter:image" />}
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta content={config.metadata.twitter_card} name="twitter:card" />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}

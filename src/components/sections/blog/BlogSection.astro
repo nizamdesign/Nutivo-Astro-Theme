@@ -1,0 +1,42 @@
+---
+import { getBlogs } from '@/lib/cms';
+
+// Every post, newest first (the featured one included, as on the original page).
+const blogs = await getBlogs();
+---
+
+<section class="section-blog">
+  <div class="section-gap bottom-gap">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="blog-post-wrapper">
+          <div class="blog-post-header">
+            <h2 data-w-id="64310a0f-7b94-7ac4-0675-76a98d3e9b6f" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h2">Latest articles</h2>
+          </div>
+          <div class="blog-post-component">
+            <div class="blog-post-list-wrapper w-dyn-list">
+              {blogs.length > 0 ? (
+              <div role="list" class="blog-post-list w-dyn-items">
+                {blogs.map((blog) => (
+                  <div role="listitem" class="blog-post-item w-dyn-item">
+                  <a data-w-id="2e42ebd7-ad7e-f954-005b-1642903e9e0d" style="background-color:rgb(247,244,241)" href={`/blogs/${blog.slug}`} class="blog-card w-inline-block">
+                    <div class="blog-image-block"><img src={blog.image?.url} loading="lazy" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" data-w-id="c51f9765-1995-3c3e-f97e-77eefeb5be2c" alt={blog.image?.alt || "Blog Card Image"} sizes="100vw" srcset={blog.image?.srcset} class="blog-card-image"></div>
+                    <div class="blog-card-heading">
+                      <h3 data-w-id="439eaa0f-cada-eba8-6cc1-905b3a3cd66e" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{blog.title}</h3>
+                    </div>
+                  </a>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

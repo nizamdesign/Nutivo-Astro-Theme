@@ -1,0 +1,113 @@
+---
+import { getPrograms } from '@/lib/cms';
+
+// The three newest programs, one per column (each column has its own animation).
+const programs = await getPrograms();
+const columns = [programs.slice(0, 1), programs.slice(1, 2), programs.slice(2, 3)];
+---
+
+<section class="section-goal">
+  <div class="section-gap">
+    <div class="padding-global">
+      <div class="container-small">
+        <div class="goal-wrapper">
+          <div class="goal-header">
+            <h2 data-w-id="5d7c38f0-c844-ca67-fb83-929cfccd6be6" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h2">Choose a Program That Fits Your Goals</h2>
+          </div>
+          <div data-w-id="41d87f6a-d73e-29d6-bfdc-7505e05de38f" class="goal-card-wrapper">
+            <div class="goal-card-list-wrapper first w-dyn-list">
+              {columns[0].length > 0 ? (
+              <div role="list" class="goal-card-list w-dyn-items">
+                {columns[0].map((program) => (
+                  <div role="listitem" class="goal-card-item w-dyn-item">
+                  <div class="goal-card">
+                    <div class="goal-card-top">
+                      <a aria-label="Goal Title Block" href={`/programs/${program.slug}`} class="goal-title-block w-inline-block">
+                        <h3 data-w-id="2f2ea762-b25f-6d65-1248-29694cb936f9" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <a href={`/programs/${program.slug}`} class="goal-image-block w-inline-block"><img src={program.image?.url} loading="lazy" style="opacity:0" data-w-id="2f2ea762-b25f-6d65-1248-29694cb936fb" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="goal-card-image"></a>
+                    </div>
+                    <div class="goal-card-bottom">
+                      <div class="max-width-305">
+                        <div data-w-id="2f2ea762-b25f-6d65-1248-29694cb936fe" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a data-w-id="2f2ea762-b25f-6d65-1248-29694cb93700" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`/programs/${program.slug}`} class="goal-card-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+            <div class="goal-card-list-wrapper second w-dyn-list">
+              {columns[1].length > 0 ? (
+              <div role="list" class="goal-card-list w-dyn-items">
+                {columns[1].map((program) => (
+                  <div role="listitem" class="goal-card-item w-dyn-item">
+                  <div class="goal-card">
+                    <div class="goal-card-top">
+                      <a aria-label="Goal Title Block" href={`/programs/${program.slug}`} class="goal-title-block w-inline-block">
+                        <h3 data-w-id="2215703f-335a-7b6b-bb5b-bbf9a56e76c5" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <a href={`/programs/${program.slug}`} class="goal-image-block w-inline-block"><img src={program.image?.url} loading="lazy" style="opacity:0" data-w-id="2215703f-335a-7b6b-bb5b-bbf9a56e76c7" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="goal-card-image"></a>
+                    </div>
+                    <div class="goal-card-bottom">
+                      <div class="max-width-305">
+                        <div data-w-id="2215703f-335a-7b6b-bb5b-bbf9a56e76ca" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a data-w-id="2215703f-335a-7b6b-bb5b-bbf9a56e76cb" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`/programs/${program.slug}`} class="goal-card-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+            <div class="goal-card-list-wrapper third w-dyn-list">
+              {columns[2].length > 0 ? (
+              <div role="list" class="goal-card-list w-dyn-items">
+                {columns[2].map((program) => (
+                  <div role="listitem" class="goal-card-item w-dyn-item">
+                  <div class="goal-card">
+                    <div class="goal-card-top">
+                      <a aria-label="Goal Title Block" href={`/programs/${program.slug}`} class="goal-title-block w-inline-block">
+                        <h3 data-w-id="7499bfd8-5dd2-09a5-d187-80c61659ce33" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                      <a href={`/programs/${program.slug}`} class="goal-image-block w-inline-block"><img src={program.image?.url} loading="lazy" style="opacity:0" data-w-id="7499bfd8-5dd2-09a5-d187-80c61659ce35" alt={program.image?.alt || "Goal Card Image"} sizes="100vw" srcset={program.image?.srcset} class="goal-card-image"></a>
+                    </div>
+                    <div class="goal-card-bottom">
+                      <div class="max-width-305">
+                        <div data-w-id="7499bfd8-5dd2-09a5-d187-80c61659ce38" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</div>
+                      </div>
+                      <a data-w-id="7499bfd8-5dd2-09a5-d187-80c61659ce39" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-2.5rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`/programs/${program.slug}`} class="goal-card-cta w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Goal CTA Icon" class="goal-cta-icon">
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

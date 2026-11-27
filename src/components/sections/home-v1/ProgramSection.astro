@@ -1,0 +1,60 @@
+---
+import { getPrograms } from '@/lib/cms';
+
+// The three newest programs, as on the original home page.
+const programs = (await getPrograms()).slice(0, 3);
+---
+
+<section class="section-program">
+  <div class="section-gap vertical-gap mobile-home">
+    <div class="padding-global">
+      <div data-w-id="52d836a6-9c32-1884-703c-6d64ab3b5d96" class="program-wrapper">
+        <div class="container-large">
+          <div data-w-id="27a6e05a-e924-6132-4c49-047b2b6259eb" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="program-header">
+            <h2 class="heading-h2">Guided Wellness Programs Designed for Real Life</h2>
+            <a data-wf--primary-button-v2--variant="base" data-w-id="89d039d4-4316-b73a-dcfd-52fe88fbcb70" href="/about-me" class="primary-button-v2 w-inline-block">
+              <div class="button-content-block">
+                <div class="button-text is-1">Explore Programs</div>
+                <div class="button-text is-2">Explore Programs</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div data-w-id="49168382-9fa0-85fd-c21a-3efedee17ce0" style="opacity:0;-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="program-marquee">
+          <div class="collection-list-wrapper w-dyn-list">
+            {programs.length > 0 ? (
+            <div role="list" class="collection-list w-dyn-items">
+              {programs.map((program) => (
+                <div role="listitem" class="collection-item w-dyn-item">
+                <div class="grid-program">
+                  <div data-w-id="3f59fe81-e874-8685-d292-88d2f4074af2" style="background-color:rgb(254,254,253)" class="program-item">
+                    <div class="max-width-400">
+                      <a aria-label="Program Heading Block" href={`/programs/${program.slug}`} class="program-heading-block w-inline-block">
+                        <h3 data-w-id="42438c53-1e56-0f5c-48bb-0c64100064ba" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="heading-h3">{program.title}</h3>
+                      </a>
+                    </div>
+                    <div class="program-link-wrapper">
+                      <a data-w-id="c420d9e4-571e-0c48-90c9-432152007b79" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`/programs/${program.slug}`} class="program-link w-inline-block">
+                        <div class="text-size-medium">View Program</div><img src="/images/Vector-424-1.svg" loading="lazy" style="-webkit-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Program Arrow Icon" class="program-arrow-icon">
+                      </a>
+                      <div class="program-card-image-block"><img src={program.image?.url} loading="lazy" style="opacity:0" data-w-id="946c5e0e-d9b5-2927-e2db-f5f53dcfa199" alt={program.image?.alt || "Program Card Image"} sizes="100vw" srcset={program.image?.srcset} class="program-card-image"></div>
+                    </div>
+                    <div class="max-width-305">
+                      <p data-w-id="04d5bc63-dd3a-bc01-a0b1-62837e7321e9" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-size-medium">{program.summary}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              ))}
+            </div>
+            ) : (
+            <div class="w-dyn-empty">
+              <div>No items found.</div>
+            </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

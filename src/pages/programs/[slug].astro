@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import HeroSection from '@/components/sections/program-details/HeroSection.astro';
+import DesignedForSection from '@/components/sections/program-details/DesignedForSection.astro';
+import GetInsideSection from '@/components/sections/program-details/GetInsideSection.astro';
+import StructureSection from '@/components/sections/program-details/StructureSection.astro';
+import { getPrograms } from '@/lib/cms';
+
+export async function getStaticPaths() {
+  const programs = await getPrograms();
+  return programs.map((program) => ({ params: { slug: program.slug }, props: { program } }));
+}
+
+const { program } = Astro.props;
+---
+
+<BaseLayout pageId="698be35d4874363bcd71912b" title={program.title} fullTitle description={program.summary ?? undefined} image={program.image?.url}>
+  <Navbar />
+  <div class="main-wrapper">
+    <HeroSection program={program} />
+    <DesignedForSection />
+    <GetInsideSection />
+    <StructureSection />
+  </div>
+  <Footer />
+</BaseLayout>

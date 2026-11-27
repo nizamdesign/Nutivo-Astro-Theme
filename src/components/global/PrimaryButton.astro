@@ -1,0 +1,27 @@
+---
+import { isCurrentPath } from '@/lib/utils';
+
+/** The template's two-line rolling-text button (component "Primary Button V2"). */
+export interface Props {
+  href: string;
+  label: string;
+  variant?: 'base' | 'nav' | 'transparent' | 'transparent-black-border';
+}
+
+const VARIANT_CLASS: Record<NonNullable<Props['variant']>, string | undefined> = {
+  base: undefined,
+  nav: 'w-variant-7add3cf3-ce0c-81fe-c975-a0a5bf73f3ac',
+  transparent: 'w-variant-105f1cbb-55f1-1760-f34e-d898eabdc78d',
+  'transparent-black-border': 'w-variant-4796a378-cf32-89eb-1a2d-a2b03bd8a8c1',
+};
+
+const { href, label, variant = 'base' } = Astro.props;
+const current = isCurrentPath(Astro.url.pathname, href);
+---
+
+<a data-wf--primary-button-v2--variant={variant} data-w-id="89d039d4-4316-b73a-dcfd-52fe88fbcb70" href={href} aria-current={current ? 'page' : undefined} class:list={['primary-button-v2', VARIANT_CLASS[variant], 'w-inline-block', { 'w--current': current }]}>
+  <div class="button-content-block">
+    <div class="button-text is-1">{label}</div>
+    <div class="button-text is-2">{label}</div>
+  </div>
+</a>

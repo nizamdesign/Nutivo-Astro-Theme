@@ -1,0 +1,53 @@
+---
+import { getBlogs } from '@/lib/cms';
+
+// The newest post is featured at the top of the blog page.
+const featured = (await getBlogs()).slice(0, 1);
+---
+
+<section class="section-hero">
+  <div class="section-gap large-gap">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="blog-wrapper">
+          <div data-w-id="0a2a3c13-3dc1-f795-39d5-c2749d46fdae" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="blog-header">
+            <h1 class="heading-h1">Wellness Insights for Real Life</h1>
+            <p class="text-size-medium opacity-70">Explore practical nutrition tips, mindful habits, and lifestyle guidance designed to help you feel better, eat smarter, and live well, without extremes.</p>
+          </div>
+          <div class="hero-blog-component">
+            <div class="hero-blog-list-wrapper w-dyn-list">
+              {featured.length > 0 ? (
+              <div role="list" class="hero-blog-list w-dyn-items">
+                {featured.map((blog) => (
+                  <div role="listitem" class="hero-blog-item w-dyn-item">
+                  <div data-w-id="f143f0b7-c882-0874-8616-f9b51884e9e8" style="opacity:0;filter:blur(0.5rem);-webkit-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.5rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-blog">
+                    <a href={`/blogs/${blog.slug}`} class="hero-blog-image-wrapper w-inline-block">
+                      <div class="hero-blog-image-block"><img src={blog.image?.url} loading="lazy" alt={blog.image?.alt || "Hero Blog Image"} sizes="100vw" srcset={blog.image?.srcset} class="hero-blog-image"></div>
+                    </a>
+                    <div class="hero-blog-content">
+                      <a href={`/blogs/${blog.slug}`} class="hero-blog-header w-inline-block">
+                        <h2 class="heading-h3">{blog.title}</h2>
+                        <p class="text-size-medium opacity-70">Discover why sustainable nutrition is about consistency, not restriction, and how to create habits that actually last.</p>
+                      </a>
+                      <div class="hero-blog-button">
+                        <a href={`/blogs/${blog.slug}`} class="blog-link w-inline-block">
+                          <div class="text-size-medium">Read Article</div><img src="/images/Vector-424-1.svg" loading="lazy" alt="Blog Link Icon" class="blog-link-icon">
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                ))}
+              </div>
+              ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import config from '@/config/config.json';
+import menu from '@/config/menu.json';
+import PrimaryButton from '@/components/global/PrimaryButton.astro';
+import { isCurrentPath } from '@/lib/utils';
+
+const isCurrent = (href: string) => isCurrentPath(Astro.url.pathname, href);
+const aria = (href: string) => (isCurrent(href) ? 'page' : undefined);
+const home = menu.main[0][0].url;
+
+// Interaction ids of the original menu columns and links. The menu animation and
+// each link's hover effect are bound to them; extra links reuse their column's first id.
+const columnIds = ['w-node-efa05202-d23d-f60a-42dd-14273377b8bf-3377b8ab', 'w-node-_3e4c70ee-3131-d5e1-dfe7-2464022f05bc-3377b8ab', 'w-node-efa05202-d23d-f60a-42dd-14273377b8de-3377b8ab'];
+const linkIds = [
+  ['efa05202-d23d-f60a-42dd-14273377b8c0', 'efa05202-d23d-f60a-42dd-14273377b8c5', 'efa05202-d23d-f60a-42dd-14273377b8ca', 'efa05202-d23d-f60a-42dd-14273377b8cf', 'efa05202-d23d-f60a-42dd-14273377b8d4'],
+  ['3e4c70ee-3131-d5e1-dfe7-2464022f05bd', '3e4c70ee-3131-d5e1-dfe7-2464022f05c2', '3e4c70ee-3131-d5e1-dfe7-2464022f05c7', '3e4c70ee-3131-d5e1-dfe7-2464022f05cc'],
+  ['efa05202-d23d-f60a-42dd-14273377b8df', 'efa05202-d23d-f60a-42dd-14273377b8e4', 'efa05202-d23d-f60a-42dd-14273377b8e9', 'efa05202-d23d-f60a-42dd-14273377b8ee', 'efa05202-d23d-f60a-42dd-14273377b8f3'],
+];
+const linkId = (col: number, i: number) => linkIds[col % 3][i] ?? linkIds[col % 3][0];
+---
+
+<section class="nav-section">
+  <div class="nav-wrapper">
+    <div class="nav-container">
+      <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="nav w-nav">
+        <div class="nav-contents-wrap">
+          <a href={home} aria-current={aria(home)} class:list={['brand w-nav-brand', { 'w--current': isCurrent(home) }]}><img loading="lazy" src={config.site.logo} alt="Logo Nav" class="logo black"></a>
+          <div class="nav-humber-block">
+            <div data-w-id="efa05202-d23d-f60a-42dd-14273377b8b4" class="humber">
+              <div class="humber-liner-block">
+                <div class="nav-humber-liner one"></div>
+                <div class="nav-humber-liner two"></div>
+                <div class="nav-humber-liner three"></div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-button">
+            <PrimaryButton href={menu.button.url} label={menu.button.name} variant="nav" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-menu">
+    <div class="main-container">
+      <div class="nav-menu-contents-wrapper">
+        <div class="nav-menu-grid">
+          {menu.main.map((column, col) => (
+            <div id={columnIds[col]} class="nav-menu-options-wrapper">
+              {column.map((link, i) => (
+                <a data-w-id={linkId(col, i)} href={link.url} aria-current={aria(link.url)} class:list={['menu-item-block w-inline-block', { 'w--current': isCurrent(link.url) }]}>
+                  <div class="nav-item-circle"></div>
+                  <div class="menu-item-text-wrapper">
+                    <div class="nav-menu-text-large">{link.name}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
